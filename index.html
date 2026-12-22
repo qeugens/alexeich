@@ -1,11 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>alexeich</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>alexeich</h1>
+  <!-- fixed left part -->
+  <aside class="side">
+    <header class="head">
+      <img class="avatar" src="assets/images/avatar.png" alt="Алёша Гельд рисует портрет">
+      <h1 class="name">ALESHA<br>GELD</h1>
+    </header>
+
+    <div class="about">
+      <p>Художник на мероприятиях. Люблю рисовать портреты, находя уникальные черты людей.</p>
+      <p>Могу собрать команду из художников и прийти толпой к вам на мероприятие</p>
+      <p class="clients-title">Сотрудничал с ними</p>
+      <ul class="clients">
+        <li>Яндекс</li>
+        <li>Хуяендекс</li>
+        <li>Вконтакте</li>
+        <li>Хуянкте</li>
+        <li>Нетмонет</li>
+        <li>Хуямонет</li>
+        <li>Собака</li>
+        <li>Хуйсобаки</li>
+      </ul>
+    </div>
+
+    <a class="contact" href="#">
+      <img class="contact-icon" src="assets/images/tg.svg" alt="">
+      <span>CONTACT</span>
+    </a>
+  </aside>
+
+  <!-- fixed top-right icons -->
+  <nav class="socials">
+    <a href="#" aria-label="Instagram"><img src="assets/images/inst.svg" alt=""></a>
+    <a href="#" aria-label="Почта"><img src="assets/images/mail.svg" alt=""></a>
+    <a href="#" aria-label="Телефон"><img src="assets/images/phone.svg" alt=""></a>
+  </nav>
+
+  <!-- scrolling gallery -->
+  <main class="gallery" id="gallery"></main>
+
+  <script src="script.js"></script>
 </body>
 </html>

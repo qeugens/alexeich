@@ -1,0 +1,122 @@
+@font-face {
+  font-family: "ABC Stefan Bubble";
+  src: url("assets/fonts/ABCStefanTrial-Bubble.otf") format("opentype");
+}
+@font-face {
+  font-family: "Arial Local";
+  src: url("assets/fonts/Arial.ttf") format("truetype");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Arial Local";
+  src: url("assets/fonts/Arial%20Bold.ttf") format("truetype");
+  font-weight: 700;
+}
+
+/*
+  Figma frame is 1512px wide. Everything is measured in --u (1 Figma px),
+  so the layout keeps the same proportions on every desktop width.
+  Grid: 12 columns, 12px margins, 12px gutters -> column = 113px.
+*/
+:root {
+  --u: calc(100vw / 1512);
+  --margin: calc(12 * var(--u));
+  --gutter: calc(12 * var(--u));
+  --col: calc(113 * var(--u));
+  --step: calc(125 * var(--u)); /* column + gutter */
+  --ink: #1a1a1a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #fff;
+  color: var(--ink);
+  font-family: "Arial Local", Arial, sans-serif;
+}
+
+/* ---------- fixed left part (columns 1–4) ---------- */
+.side {
+  position: fixed;
+  top: var(--margin);
+  bottom: var(--margin);
+  left: var(--margin);
+  width: calc(4 * var(--col) + 3 * var(--gutter));
+  z-index: 2;
+}
+
+.head { display: flex; align-items: center; gap: var(--gutter); }
+
+.avatar {
+  width: var(--col);
+  height: var(--col);
+  object-fit: cover;
+  display: block;
+}
+
+.name {
+  font-family: "ABC Stefan Bubble", sans-serif;
+  font-weight: 400;
+  font-size: calc(62 * var(--u));
+  line-height: 0.92;
+  transform: translateY(calc(5.5 * var(--u))); /* optical centering: the font sits high in its box */
+}
+
+.about {
+  margin-top: calc(34 * var(--u));
+  font-size: calc(19 * var(--u));
+  line-height: calc(22 * var(--u));
+  max-width: calc(470 * var(--u));
+}
+.about p + p { margin-top: calc(22 * var(--u)); }
+.clients-title { margin-bottom: calc(8 * var(--u)); }
+.clients { list-style: none; }
+
+.contact {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  aspect-ratio: 488 / 128;
+  background: url("assets/images/button_background.svg") center / 100% 100% no-repeat;
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--u));
+  padding-left: calc(46 * var(--u));
+  color: #fff;
+  text-decoration: none;
+  font-family: "ABC Stefan Bubble", sans-serif;
+  font-size: calc(58 * var(--u));
+  line-height: 1;
+}
+.contact-icon { width: calc(56 * var(--u)); height: calc(56 * var(--u)); }
+
+/* ---------- fixed top-right icons ---------- */
+.socials {
+  position: fixed;
+  top: var(--margin);
+  right: var(--margin);
+  display: flex;
+  gap: calc(2 * var(--u));
+  z-index: 2;
+}
+.socials img { display: block; width: calc(56 * var(--u)); height: calc(56 * var(--u)); }
+
+/* ---------- scrolling gallery (columns 5–12) ---------- */
+.gallery {
+  position: relative;
+  margin-left: calc(var(--margin) + 4 * var(--step));
+  margin-top: var(--margin);
+  width: calc(8 * var(--col) + 7 * var(--gutter));
+}
+
+/* positions are set in Figma px by script.js: --c (column 0–7), --y, --span (2 or 3) */
+.item {
+  position: absolute;
+  left: calc(var(--c) * var(--step));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--span) * var(--step) - var(--gutter));
+  aspect-ratio: 2000 / 2914;
+  object-fit: cover;
+  display: block;
+}
