@@ -4,20 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>alexeich</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <!-- fixed left part -->
-  <aside class="side">
+  <aside class="side" id="info">
     <header class="head">
-      <img class="avatar" src="assets/images/avatar.png" alt="Алёша Гельд рисует портрет">
+      <img class="avatar" src="assets/images/avatar.webp" alt="Алёша Гельд рисует портрет">
       <h1 class="name">ALESHA<br>GELD</h1>
     </header>
 
     <div class="about">
-      <p>Художник на мероприятиях. Люблю рисовать портреты, находя уникальные черты людей.</p>
-      <p>Могу собрать команду из художников и прийти толпой к вам на мероприятие</p>
-      <p class="clients-title">Сотрудничал с ними</p>
+      <p>Художник на&nbsp;мероприятиях. Люблю рисовать портреты, находя уникальные черты людей.</p>
+      <p>Могу собрать команду из&nbsp;художников и&nbsp;прийти толпой к&nbsp;вам на&nbsp;мероприятие</p>
+      <p class="clients-title">Сотрудничал с&nbsp;ними</p>
       <ul class="clients">
         <li>Яндекс</li>
         <li>Хуяендекс</li>
@@ -43,9 +43,14 @@
     <a href="#" aria-label="Телефон"><img src="assets/images/phone.svg" alt=""></a>
   </nav>
 
+  <!-- mobile only: opens the menu -->
+  <button class="toggle" type="button" aria-expanded="false" aria-controls="info" aria-label="Информация">
+    <img src="assets/images/open%20full.svg" alt="">
+  </button>
+
   <!-- scrolling gallery -->
   <main class="gallery" id="gallery"></main>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
