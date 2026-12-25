@@ -173,40 +173,39 @@ body {
     --fade: 0.3s ease;
   }
 
-  /* The sidebar becomes a full-screen menu. While it is closed only
-     the avatar and the contact button stay visible. */
-  .side {
-    inset: 0;
-    width: auto;
-    display: flex;
-    flex-direction: column;
-    padding: calc(84 * var(--u)) 0;
-    visibility: hidden;
-    transition: visibility var(--fade);
-  }
-  .side::before {
-    content: "";
+  /* The sidebar becomes a full-screen menu: text right over the feed.
+     Its parts are fixed one by one (no common layer), otherwise the text
+     could not blend with the page. While the menu is closed only the avatar
+     and the contact button stay visible. */
+  .side { display: contents; }
+  .about {
     position: fixed;
     inset: 0;
-    z-index: -1;
-    background: rgb(255 255 255 / 80%);
-    /* 6 Figma px; plain vw because older Safari ignores var() here */
-    -webkit-backdrop-filter: blur(1.527vw);
-    backdrop-filter: blur(1.527vw);
-  }
-  .side::before, .about { opacity: 0; transition: opacity var(--fade); }
-
-  .about {
-    margin: auto;
-    max-width: calc(328 * var(--u));
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    max-width: none;
+    padding: calc(84 * var(--u)) calc(24 * var(--u));
+    overflow-y: auto;
     font-size: calc(20 * var(--u));
+    font-weight: 700;
     line-height: calc(22 * var(--u));
     text-align: center;
+    color: #e5e5e5; /* exclusion turns it into #1a1a1a on white */
+    mix-blend-mode: exclusion;
   }
-  .avatar, .contact { visibility: visible; position: fixed; }
+  .about > :first-child { margin-top: auto; }
+  .about > :last-child { margin-bottom: auto; }
+  .about {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--fade), visibility var(--fade);
+  }
+  .avatar, .contact { position: fixed; z-index: 2; }
 
   /* not in the mobile design, kept for screen readers and search */
-  .name { position: absolute; visibility: visible; clip-path: inset(50%); pointer-events: none; }
+  .name { position: absolute; clip-path: inset(50%); pointer-events: none; }
 
   .avatar {
     top: calc(14 * var(--u));
@@ -227,13 +226,12 @@ body {
   .contact-icon { width: calc(32 * var(--u)); height: calc(32 * var(--u)); }
 
   /* Instagram sits in the header; mail and phone at the bottom of the menu.
-     Each icon is fixed on its own, so only Instagram blends with the page. */
+     Each icon is fixed on its own, so each one blends with the page. */
   .socials { display: contents; }
-  .socials a { position: fixed; z-index: 2; }
+  .socials a { position: fixed; z-index: 2; mix-blend-mode: exclusion; }
   .socials a:first-child {
     top: calc(9 * var(--u));
     right: var(--u);
-    mix-blend-mode: exclusion;
   }
   .socials a:first-child img { width: calc(70 * var(--u)); height: calc(70 * var(--u)); }
   .socials a + a {
@@ -244,7 +242,6 @@ body {
     transition: opacity var(--fade), visibility var(--fade);
   }
   .socials a:last-child { left: 50%; }
-  .socials a + a { filter: none; }
 
   .toggle {
     display: block;
@@ -264,12 +261,9 @@ body {
   .toggle img { display: block; width: calc(40 * var(--u)); filter: invert(1); }
 
   .info-open { overflow: hidden; }
-  .info-open .side { visibility: visible; overflow-y: auto; }
-  .info-open .side::before, .info-open .about { opacity: 1; }
+  .info-open .about { opacity: 1; visibility: visible; }
   .info-open .socials a + a { opacity: 1; visibility: visible; }
   .info-open .toggle { opacity: 0; }
-  /* solid #1a1a1a on the menu, whatever is blurred behind it */
-  .info-open .socials a:first-child { mix-blend-mode: normal; filter: none; }
 
   .gallery { margin: 0 0 0 var(--margin); width: calc(385 * var(--u)); }
 }
