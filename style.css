@@ -25,6 +25,7 @@
   --col: calc(113 * var(--u));
   --step: calc(125 * var(--u)); /* column + gutter */
   --ink: #1a1a1a;
+  --sketch: 0.35s; /* hover animation: time for both drawings together */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -32,7 +33,7 @@
 body {
   background: #fff;
   color: var(--ink);
-  font-family: "Arial Local", Arial, sans-serif;
+  font-family: Helvetica, "Arial Local", Arial, sans-serif;
 }
 
 /* ---------- fixed left part (columns 1–4) ---------- */
@@ -51,6 +52,7 @@ body {
   width: var(--col);
   height: var(--col);
   object-fit: cover;
+  border-radius: calc(4 * var(--u));
   display: block;
 }
 
@@ -65,7 +67,6 @@ body {
 .about {
   margin-top: calc(20 * var(--u));
   font-size: calc(16 * var(--u));
-  font-weight: 700;
   line-height: calc(20 * var(--u));
   max-width: calc(470 * var(--u));
 }
@@ -79,7 +80,7 @@ body {
   bottom: 0;
   width: 100%;
   aspect-ratio: 488 / 128;
-  background: url("assets/images/button_background.svg") center / 100% 100% no-repeat;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -89,6 +90,28 @@ body {
   font-family: "ABC Stefan Bubble", sans-serif;
   font-size: calc(58 * var(--u));
   line-height: 1;
+}
+/* two drawings of the same button; on hover they keep swapping, like a live sketch */
+.contact::before, .contact::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("assets/images/button_background.svg") center / 100% 100% no-repeat;
+}
+.contact::after {
+  background-image: url("assets/images/button_background_2.svg?v=2");
+  inset: -4.6875% -1.2295%; /* this file has a 6px margin around the 488x128 drawing */
+  opacity: 0; /* hidden, but already loaded, so the first hover doesn't flicker */
+}
+@keyframes sketch-a { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes sketch-b { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .contact:hover::before, .contact:focus-visible::before,
+  .socials a:hover img, .socials a:focus-visible img { animation: sketch-a var(--sketch) step-end infinite; }
+  .contact:hover::after, .contact:focus-visible::after,
+  .socials a:hover::after, .socials a:focus-visible::after { animation: sketch-b var(--sketch) step-end infinite; }
 }
 .contact-icon { width: calc(56 * var(--u)); height: calc(56 * var(--u)); }
 
@@ -103,7 +126,20 @@ body {
   mix-blend-mode: exclusion;
 }
 /* invert: #1a1a1a -> #e5e5e5, which exclusion turns back into #1a1a1a on white */
-.socials img { display: block; width: calc(56 * var(--u)); height: calc(56 * var(--u)); filter: invert(1); }
+.socials a { position: relative; filter: invert(1); }
+.socials img { display: block; width: calc(56 * var(--u)); height: calc(56 * var(--u)); }
+/* second drawing of each icon, swapped in on hover like the contact button */
+.socials a::after {
+  content: "";
+  position: absolute;
+  inset: -7.1429%; /* these files have a 4px margin around the 56x56 drawing */
+  background: center / 100% 100% no-repeat;
+  opacity: 0;
+  pointer-events: none;
+}
+.socials a:nth-child(1)::after { background-image: url("assets/images/inst_2.svg"); }
+.socials a:nth-child(2)::after { background-image: url("assets/images/mail_2.svg"); }
+.socials a:nth-child(3)::after { background-image: url("assets/images/phone_2.svg"); }
 
 /* ---------- scrolling gallery (columns 5–12) ---------- */
 .gallery {
@@ -164,6 +200,7 @@ body {
     margin: auto;
     max-width: calc(345 * var(--u));
     font-size: calc(20 * var(--u));
+    font-weight: 700;
     line-height: calc(22 * var(--u));
     text-align: center;
   }
@@ -184,10 +221,10 @@ body {
     left: calc(68 * var(--u));
     width: calc(255 * var(--u));
     aspect-ratio: 255 / 67;
-    background-image: url("assets/images/button_background_mobile.svg");
     gap: calc(8 * var(--u));
     font-size: calc(30 * var(--u));
   }
+  .contact::before { background-image: url("assets/images/button_background_mobile.svg"); }
   .contact-icon { width: calc(32 * var(--u)); height: calc(32 * var(--u)); }
 
   /* Instagram sits in the header; mail and phone at the bottom of the menu.
@@ -208,7 +245,7 @@ body {
     transition: opacity var(--fade), visibility var(--fade);
   }
   .socials a:last-child { left: 50%; }
-  .socials a + a img { filter: none; }
+  .socials a + a { filter: none; }
 
   .toggle {
     display: block;
@@ -233,8 +270,7 @@ body {
   .info-open .socials a + a { opacity: 1; visibility: visible; }
   .info-open .toggle { opacity: 0; }
   /* solid #1a1a1a on the menu, whatever is blurred behind it */
-  .info-open .socials a:first-child { mix-blend-mode: normal; }
-  .info-open .socials a:first-child img { filter: none; }
+  .info-open .socials a:first-child { mix-blend-mode: normal; filter: none; }
 
   .gallery { margin: 0 0 0 var(--margin); width: calc(385 * var(--u)); }
 }
