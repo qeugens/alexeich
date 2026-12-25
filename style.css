@@ -198,9 +198,8 @@ body {
 
   .about {
     margin: auto;
-    max-width: calc(345 * var(--u));
+    max-width: calc(328 * var(--u));
     font-size: calc(20 * var(--u));
-    font-weight: 700;
     line-height: calc(22 * var(--u));
     text-align: center;
   }
